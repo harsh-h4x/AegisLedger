@@ -1,10 +1,40 @@
 # AegisLedger
 
-A local ledger-review workspace with a versioned HTTP API, SQLite-backed analyst cases, and bounded public network snapshot integration. Bitcoin and Testnet4 requests use only recent block metadata, never wallet or transaction lookups. The separate static browser demo remains fictional and offline.
+A blockchain network-metadata and ledger-review workspace with two backend paths: an authenticated FastAPI/PostgreSQL adapter for tenant-scoped cases and reviewers, and a loopback SQLite service for local development. It can retrieve a bounded recent-block sample for Bitcoin or Testnet4, then store explicitly redacted owned-testnet or fictional aggregate observations, review decisions and exports. No wallet or transaction lookups, identity tracing, balances or automated compliance decisions.
 
-[Open the fictional browser workspace](https://harsh-h4x.github.io/demos/aegis/). Run the local backend for public snapshots and persistent cases.
+[Protected service setup](docs/HOSTED.md) · [Local API contract](docs/API.md) · [Fictional static browser demo](https://harsh-h4x.github.io/demos/aegis/)
+
+No public authenticated backend has been deployed. The network metadata adapter was checked against Bitcoin (10 recent blocks with consistent reported links); Testnet4 was unavailable during that check. This is a provider snapshot, not independent consensus or whole-network verification.
+
+## Protected hosted adapter (optional)
+
+The FastAPI/PostgreSQL adapter adds individual random credentials, reader and reviewer roles, tenant-scoped case records, row-level security and revocation. Browser reload requires signing in again; cases persist in the database. The public demo exposes no case data. See [hosted setup and security boundaries](docs/HOSTED.md). No hosted backend has been deployed.
+
+### Earlier local-backend browser captures
+
+Actual v0.2 local SQLite backend workflow (fictional observation, durable review and export); these captures are not of the protected adapter:
+
+![Local backend browser case workflow](docs/aegisledger-backend.png)
+
+![Actual browser workflow snapshots](docs/aegisledger-backend.gif)
+
+[Successful v0.2 test run and original artifact](https://github.com/harsh-h4x/AegisLedger/actions/runs/52101705497).
+
+### Protected hosted browser test
+
+Actual Chromium on an isolated PostgreSQL test service, after reload and re-authentication; only synthetic records and ephemeral test principal IDs. The [six-job v0.3 CI run](https://github.com/harsh-h4x/AegisLedger/actions/runs/52102585720) passed, including the hosted isolation, role checks, revocation, review persistence and browser workflow. This is not a public deployment.
+
+![Hosted console with persisted fixture case](docs/aegisledger-hosted.png)
+
+---
+
+## Local development and earlier demonstrations
+
+The following SQLite backend and fictional CLI/browser demos are separate from the protected PostgreSQL service.
 
 ## Start the backend
+
+**Local SQLite development backend.** No production authentication; bind to loopback only.
 
 ```sh
 python -m pip install .
@@ -17,7 +47,7 @@ Network requests use the [documented Blockstream Esplora API](https://github.com
 
 ## Local CLI demonstration
 
-Python 3.10+; zero runtime dependencies. Install from the source directory:
+**Earlier fictional offline workflow.** Python 3.10+; zero runtime dependencies. Install from the source directory:
 
 ```sh
 python -m pip install .
@@ -57,7 +87,7 @@ python -m unittest discover -s tests -v
 
 ## Browser workspace
 
-**[Open the interactive browser workspace](https://harsh-h4x.github.io/demos/aegis/).** No sign-in, account or hosted backend required.
+**Earlier fictional static demo.** **[Open the interactive browser workspace](https://harsh-h4x.github.io/demos/aegis/).** No sign-in, account or hosted backend required.
 
 Open [web/index.html](web/index.html) from a local directory in a modern browser
 or serve it through any free static HTTPS host. Filter fixture networks and
@@ -82,21 +112,3 @@ Actual Chromium captures from the fictional workflow: filter fixture-beta, inspe
 ![Actual Chromium view of fictional reviewed transaction](docs/aegisledger-browser.png)
 
 ![Actual Chromium workflow screenshots animated as a four-frame GIF](docs/aegisledger-workflow.gif)
-
-## Protected hosted adapter (optional)
-
-The FastAPI/PostgreSQL adapter adds individual random credentials, reader and reviewer roles, tenant-scoped case records, row-level security and revocation. Browser reload requires signing in again; cases persist in the database. The public demo exposes no case data. See [hosted setup and security boundaries](docs/HOSTED.md). No hosted backend has been deployed.
-
-Actual v0.2 local-backend browser captures (fictional observation, durable review and export):
-
-![Local backend browser case workflow](docs/aegisledger-backend.png)
-
-![Actual browser workflow snapshots](docs/aegisledger-backend.gif)
-
-[Successful v0.2 test run and original artifact](https://github.com/harsh-h4x/AegisLedger/actions/runs/52101705497).
-
-### Protected hosted browser test
-
-Actual Chromium on an isolated PostgreSQL test service, after reload and re-authentication; only synthetic records and ephemeral test principal IDs. The [six-job CI run](https://github.com/harsh-h4x/AegisLedger/actions/runs/52102585720) passed, including the hosted isolation, role checks, revocation, review persistence and browser workflow. This is not a public deployment.
-
-![Hosted console with persisted fixture case](docs/aegisledger-hosted.png)
