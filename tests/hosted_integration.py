@@ -37,7 +37,7 @@ dsn = make_conninfo(ADMIN, user=role, password=password)
 store = HostedStore(dsn)
 app = create_app(store=store)
 auth = lambda i: {"Authorization": "Bearer " + tokens[principals[i][0]]}
-fixture = {"authorization":"fictional-fixture","network":"fixture","label":"fixture-api-case","observed_at":"2026-01-01T12:00:00Z","expected_height":100,"observed_height":101,"transaction_count":12}
+fixture = {"authorization":"fictional-fixture","network":"fixture","label":"fixture-apicase","observed_at":"2026-01-01T12:00:00Z","expected_height":100,"observed_height":101,"transaction_count":12}
 with TestClient(app) as api:
     assert api.get("/api/v1/cases").status_code == 401
     assert api.get("/api/v1/cases", headers={"Authorization":"Bearer " + secrets.token_urlsafe(32)}).status_code == 401

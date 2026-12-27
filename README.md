@@ -49,7 +49,7 @@ compliance certification.
 
 The output is inspectable but not immutable: anyone with write access could
 rewrite the entire chain and recompute hashes; without trusted external
-anchoring, integrity verification proves only internal consistency. No private keys, funds, tokens, payments, wallet identification or real sanctions data. The original fictional CLI does not make network calls; the separate backend has only the bounded aggregate provider adapter described above. This is not an enterprise AML system, legal decision authority or legal decision authority.
+anchoring, integrity verification proves only internal consistency. No private keys, funds, tokens, payments, wallet identification or real sanctions data. The original fictional CLI does not make network calls; the separate backend has only the bounded aggregate provider adapter described above. This is not an enterprise AML system or legal decision authority.
 
 ```sh
 python -m unittest discover -s tests -v
@@ -86,3 +86,11 @@ Actual Chromium captures from the fictional workflow: filter fixture-beta, inspe
 ## Protected hosted adapter (optional)
 
 The FastAPI/PostgreSQL adapter adds individual random credentials, reader and reviewer roles, tenant-scoped case records, row-level security and revocation. Browser reload requires signing in again; cases persist in the database. The public demo exposes no case data. See [hosted setup and security boundaries](docs/HOSTED.md). No hosted backend has been deployed.
+
+Actual v0.2 local-backend browser captures (fictional observation, durable review and export):
+
+![Local backend browser case workflow](docs/aegisledger-backend.png)
+
+![Actual browser workflow snapshots](docs/aegisledger-backend.gif)
+
+[Successful v0.2 test run and original artifact](https://github.com/harsh-h4x/AegisLedger/actions/runs/52101705497).
