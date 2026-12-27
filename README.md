@@ -94,3 +94,9 @@ Actual v0.2 local-backend browser captures (fictional observation, durable revie
 ![Actual browser workflow snapshots](docs/aegisledger-backend.gif)
 
 [Successful v0.2 test run and original artifact](https://github.com/harsh-h4x/AegisLedger/actions/runs/52101705497).
+
+### Protected hosted browser test
+
+Actual Chromium on an isolated PostgreSQL test service, after reload and re-authentication; only synthetic records and ephemeral test principal IDs. The [six-job CI run](https://github.com/harsh-h4x/AegisLedger/actions/runs/52102585720) passed, including the hosted isolation, role checks, revocation, review persistence and browser workflow. This is not a public deployment.
+
+![Hosted console with persisted fixture case](docs/aegisledger-hosted.png)
