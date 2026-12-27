@@ -50,6 +50,8 @@ python -m unittest discover -s tests -v
 
 ## Browser workspace
 
+**[Open the interactive browser workspace](https://harsh-h4x.github.io/demos/aegis/).** No sign-in, account or hosted backend required.
+
 Open [web/index.html](web/index.html) from a local directory in a modern browser
 or serve it through any free static HTTPS host. Filter fixture networks and
 review states, inspect directed relationships and transaction details, record a
@@ -65,3 +67,11 @@ your local development environment, set `CHROMIUM` to an alternate Chromium exec
 after validating filter, inspect, review, export, reset and mobile layout.
 
 Browser CI runs the actual Chromium interaction and uploads captures as workflow artifacts. The DOM-mock check and independent Python verification can also be run without a browser: `node tests/web_smoke.cjs report.json && python -m aegisledger verify report.json`.
+
+## Verified browser walkthrough
+
+Actual Chromium captures from the fictional workflow: filter fixture-beta, inspect a transaction, record a training disposition, check the checksum chain and download the report. All four Python matrix jobs and the real-browser job passed in [this CI run](https://github.com/harsh-h4x/AegisLedger/actions/runs/52096090815); the downloadable browser artifact is linked on that run. No live blockchain data was used.
+
+![Actual Chromium view of fictional reviewed transaction](docs/aegisledger-browser.png)
+
+![Actual Chromium workflow screenshots animated as a four-frame GIF](docs/aegisledger-workflow.gif)
