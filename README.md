@@ -4,7 +4,7 @@ Local-only fictional ledger review and compliance education lab. Designed to
 demonstrate data validation, analyst disposition, reproducible evidence records,
 and audit integrity checks rather than live transaction monitoring.
 
-## Recruiter demo
+## Local CLI demonstration
 
 Python 3.10+; zero runtime dependencies. Install from the source directory:
 
@@ -47,3 +47,21 @@ decision authority.
 ```sh
 python -m unittest discover -s tests -v
 ```
+
+## Browser workspace
+
+Open [web/index.html](web/index.html) from a local directory in a modern browser
+or serve it through any free static HTTPS host. Filter fixture networks and
+review states, inspect directed relationships and transaction details, record a
+training disposition, verify the local SHA-256 chain and download JSON. Data stays
+in browser memory; the app makes no network calls and has no third-party assets.
+This is a usable fictional-ledger workshop workspace, not a live-chain service.
+The prior command-line entry point provides the same synthetic event schema
+and can independently verify the exported report audit.
+
+
+Optional browser acceptance test: install Playwright, Pillow and Chromium in
+your local development environment, set `CHROMIUM` to an alternate Chromium executable if needed, then run `python tests/browser_smoke.py`. It captures the actual workflow
+after validating filter, inspect, review, export, reset and mobile layout.
+
+Browser CI runs the actual Chromium interaction and uploads captures as workflow artifacts. The DOM-mock check and independent Python verification can also be run without a browser: `node tests/web_smoke.cjs report.json && python -m aegisledger verify report.json`.
