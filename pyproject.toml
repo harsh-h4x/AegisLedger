@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aegisledger-lab"
-version = "0.1.0"
+version = "0.2.0"
 description = "Fictional ledger transaction review and audit training lab"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -14,5 +14,9 @@ dependencies = []
 
 [project.scripts]
 aegisledger = "aegisledger.cli:main"
+aegisledger-server = "aegisledger.server:main"
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+aegisledger = ["service.html"]

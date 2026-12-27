@@ -31,10 +31,13 @@ jobs:
       - run: python -m aegisledger verify web-report.json
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser_smoke.py
+      - run: python tests/backend_browser_smoke.py
       - uses: actions/upload-artifact@v4
         with:
           name: browser-workflow-captures
           path: |
             docs/aegisledger-browser.png
             docs/aegisledger-workflow.gif
+            docs/aegisledger-backend.png
+            docs/aegisledger-backend.gif
           if-no-files-found: error

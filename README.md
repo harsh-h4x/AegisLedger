@@ -1,8 +1,19 @@
 # AegisLedger
 
-A training workspace for reviewing fictional ledger transactions, recording analyst decisions and checking the consistency of exported evidence with SHA-256 links. Includes a Python CLI and browser interface. Not a live blockchain monitor.
+A local ledger-review workspace with a versioned HTTP API, SQLite-backed analyst cases, and bounded public network snapshot integration. Bitcoin and Testnet4 requests use only recent block metadata, never wallet or transaction lookups. The separate static browser demo remains fictional and offline.
 
-[Open the browser workspace](https://harsh-h4x.github.io/demos/aegis/)
+[Open the fictional browser workspace](https://harsh-h4x.github.io/demos/aegis/). Run the local backend for public snapshots and persistent cases.
+
+## Start the backend
+
+```sh
+python -m pip install .
+aegisledger-server --db aegisledger.sqlite --port 8086
+```
+
+Open `http://127.0.0.1:8086/`. The console can fetch a bounded recent-block sample, create a case from explicitly redacted owned-testnet or fictional counts, record a human training disposition, and export the reviewed record. Cases survive server restarts. The local API has a fixed loopback listen address and rejects foreign Host/Origin values. It does not contain production authentication; do not expose it to the internet. API contracts and examples: [docs/API.md](docs/API.md).
+
+Network requests use the [documented Blockstream Esplora API](https://github.com/Blockstream/esplora/blob/master/API.md), only `/blocks` for Bitcoin or Testnet4. Requests occur on demand and are cached for 60 seconds, with fixed destinations, no redirects and bounded response size. Unavailable or invalid samples are labeled unavailable. The sample shows header links, height/time and aggregate transaction and byte counts; it is not independent verification of blockchain consensus or network-wide availability. Actual local check on 27 December 2026 returned 10 recent Bitcoin blocks with consistent links; Testnet4 was unavailable during that check. Automated tests substitute a controlled provider response, so CI does not depend on external network access.
 
 ## Local CLI demonstration
 
@@ -38,11 +49,7 @@ compliance certification.
 
 The output is inspectable but not immutable: anyone with write access could
 rewrite the entire chain and recompute hashes; without trusted external
-anchoring, integrity verification proves only internal consistency. No private
-keys, funds, tokens, payments, network calls, wallet identification, live
-blockchain or real sanctions data. This lab is not an enterprise AML system;
-it has no live ingestion, authenticated identity, access control or legal
-decision authority.
+anchoring, integrity verification proves only internal consistency. No private keys, funds, tokens, payments, wallet identification or real sanctions data. The original fictional CLI does not make network calls; the separate backend has only the bounded aggregate provider adapter described above. This is not an enterprise AML system, legal decision authority or individually authenticated service.
 
 ```sh
 python -m unittest discover -s tests -v
