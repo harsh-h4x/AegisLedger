@@ -5,7 +5,7 @@ import tempfile
 import threading
 import os
 from PIL import Image
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 from aegisledger.case_store import CaseStore
 from aegisledger.network import SnapshotService
 from aegisledger.server import make_server
@@ -36,13 +36,13 @@ with tempfile.TemporaryDirectory() as td:
                 frames.append(image)
             capture("start")
             page.locator("#intake button").click()
-            page.wait_for_function("document.querySelector('#intakeStatus').textContent.includes('Case stored')")
-            page.wait_for_function("document.querySelector('#caseDetail').textContent.includes('audit consistent: true')")
+            expect(page.locator("#intakeStatus")).to_contain_text("Case stored")
+            expect(page.locator("#caseDetail")).to_contain_text("audit consistent: true")
             capture("intake")
             page.select_option("#decision","data-quality-issue")
             page.locator("#review").click()
-            page.wait_for_function("document.querySelector('#caseStatus').textContent.includes('Review saved')")
-            page.wait_for_function("document.querySelector('#caseDetail').textContent.includes('2 events')")
+            expect(page.locator("#caseStatus")).to_contain_text("Review saved")
+            expect(page.locator("#caseDetail")).to_contain_text("2 events")
             capture("review")
             with page.expect_download() as info: page.locator("#export").click()
             out=Path(td)/"download.json";info.value.save_as(out)
@@ -57,10 +57,10 @@ with tempfile.TemporaryDirectory() as td:
             aligned[0].save(ROOT/"docs/aegisledger-backend.gif",save_all=True,append_images=aligned[1:],duration=1600,loop=0)
             # Test mocked provider separately, after capturing local-only case flow.
             page.locator("#fetch").click()
-            page.wait_for_function("document.querySelector('#netResult').textContent.includes('Tip 101')")
+            expect(page.locator("#netResult")).to_contain_text("Tip 101")
             assert page.locator("#blocks").get_by_role("row").count()==1
             page.set_viewport_size({"width":390,"height":844})
-            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            assert page.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth")
             assert not errors, errors
             assert all(u.startswith(base) for u in requests), requests
             browser.close()
