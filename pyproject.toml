@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aegisledger-lab"
+version = "0.1.0"
+description = "Fictional ledger transaction review and audit training lab"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Harsh Sharma"}]
+dependencies = []
+
+[project.scripts]
+aegisledger = "aegisledger.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]

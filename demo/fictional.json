@@ -1,0 +1,9 @@
+{
+  "fictional": true,
+  "transactions": [
+    {"id":"fictional-tx-a","chain":"fixture-alpha","sender":"fictional-wallet-amber","recipient":"fictional-wallet-slate","units":12,"observed_at":"2026-01-01T12:00:00Z"},
+    {"id":"fictional-tx-b","chain":"fixture-alpha","sender":"fictional-wallet-amber","recipient":"fictional-wallet-amber","units":4,"observed_at":"2026-01-01T12:05:00Z"},
+    {"id":"fictional-tx-c","chain":"fixture-beta","sender":"fictional-wallet-jade","recipient":"fictional-wallet-coral","units":999,"observed_at":"2026-01-01T12:10:00Z"},
+    {"id":"fictional-tx-d","chain":"fixture-gamma","sender":"fictional-wallet-coral","recipient":"fictional-wallet-slate","units":42,"observed_at":"2026-01-01T12:15:00Z"}
+  ]
+}

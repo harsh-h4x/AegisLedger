@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AegisLedger | Fictional review lab</title><style>
+body{background:#101a29;color:#e7eff8;font:16px system-ui;margin:1.5rem auto;max-width:1050px;padding:0 1rem}
+h1{color:#9fdbed}select{font:inherit;padding:.5rem}svg{width:100%;height:380px;background:#162a42;border-radius:12px}
+td,th{padding:.65rem;border-bottom:1px solid #4d6173;text-align:left}table{width:100%}small{color:#a8bcd0}
+</style><h1>AegisLedger</h1><p>Fictional transaction review lab — no live networks, real wallets or compliance decisions.</p>
+<label for="chain">Filter fixture network</label> <select id="chain"><option value="">All fixture networks</option>
+<option>fixture-alpha</option><option>fixture-beta</option><option>fixture-gamma</option></select>
+<svg id="graph" viewBox="0 0 900 380" role="img" aria-label="Fictional wallet transaction relationships"></svg>
+<p id="legend" aria-live="polite"></p><h2>Review events</h2><table><thead><tr><th>Severity</th><th>Local transaction</th><th>Reason</th></tr></thead><tbody><tr><td>info</td><td>fictional-tx-a</td><td>Fictional transaction recorded; no exercise marker.</td></tr><tr><td>low</td><td>fictional-tx-b</td><td>Fictional sender and recipient are identical; review data quality.</td></tr><tr><td>medium</td><td>fictional-tx-c</td><td>Synthetic exercise marker value; ask reviewer to inspect fixture context.</td></tr><tr><td>info</td><td>fictional-tx-d</td><td>Fictional transaction recorded; no exercise marker.</td></tr></tbody></table>
+<small>Audit hashes are local integrity clues, not immutable blockchain records.</small>
+<script>const txs=[{"id": "fictional-tx-a", "chain": "fixture-alpha", "sender": "fictional-wallet-amber", "recipient": "fictional-wallet-slate", "units": 12, "observed_at": "2026-01-01T12:00:00Z"}, {"id": "fictional-tx-b", "chain": "fixture-alpha", "sender": "fictional-wallet-amber", "recipient": "fictional-wallet-amber", "units": 4, "observed_at": "2026-01-01T12:05:00Z"}, {"id": "fictional-tx-c", "chain": "fixture-beta", "sender": "fictional-wallet-jade", "recipient": "fictional-wallet-coral", "units": 999, "observed_at": "2026-01-01T12:10:00Z"}, {"id": "fictional-tx-d", "chain": "fixture-gamma", "sender": "fictional-wallet-coral", "recipient": "fictional-wallet-slate", "units": 42, "observed_at": "2026-01-01T12:15:00Z"}];
+const graph=document.getElementById('graph'), filter=document.getElementById('chain');
+function draw(){
+ const subset=txs.filter(t=>!filter.value||t.chain===filter.value);
+ const ids=[...new Set(subset.flatMap(t=>[t.sender,t.recipient]))].sort();
+ const nodes=new Map(ids.map((id,i)=>[id,[450+280*Math.cos(2*Math.PI*i/ids.length),190+135*Math.sin(2*Math.PI*i/ids.length)]]));
+ graph.replaceChildren();
+ const ns='http://www.w3.org/2000/svg';
+ function el(tag,atts,text){let x=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(atts))x.setAttribute(k,v);if(text)x.textContent=text;graph.append(x);}
+ for(const t of subset){let [x1,y1]=nodes.get(t.sender),[x2,y2]=nodes.get(t.recipient);
+ if(t.sender===t.recipient)el('circle',{cx:x1+7,cy:y1-10,r:18,fill:'none',stroke:'#eeaa72','stroke-width':2});
+ else el('line',{x1,y1,x2,y2,stroke:'#7bc6dc','stroke-width':2,opacity:.7});
+ }
+ for(const [id,[x,y]] of nodes){el('circle',{cx:x,cy:y,r:8,fill:'#efd08c'});el('text',{x,y:y+25,fill:'#f0f3f7','text-anchor':'middle','font-size':11},id);}
+ document.getElementById('legend').textContent=ids.length+' fictional wallets • '+subset.length+' recorded transactions';
+}filter.addEventListener('change',draw);draw();</script></html>
