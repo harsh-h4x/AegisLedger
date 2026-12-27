@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import json
 import re
+from statistics import median
 import threading
 import time
 from urllib.error import URLError
@@ -64,6 +65,22 @@ def parse_blocks(value):
         rows.append(block)
     return rows
 
+def aggregate_metrics(rows):
+    """Explain a bounded sample; block header times are not actual arrival times."""
+    count=len(rows)
+    linked=all(a["height"]==b["height"]+1 and a["previousblockhash"]==b["id"]
+               for a,b in zip(rows,rows[1:]))
+    gaps=[a["timestamp"]-b["timestamp"] for a,b in zip(rows,rows[1:])] if linked else []
+    return {"sample_count":count,"sample_total_transactions":sum(r["tx_count"] for r in rows),
+            "sample_total_bytes":sum(r["size"] for r in rows),
+            "mean_block_size_bytes":sum(r["size"] for r in rows)//count if count else None,
+            "header_links_consistent":linked if count else None,
+            "adjacent_gap_count":len(gaps),
+            "median_header_gap_seconds":median(gaps) if gaps else None,
+            "min_header_gap_seconds":min(gaps) if gaps else None,
+            "max_header_gap_seconds":max(gaps) if gaps else None,
+            "negative_header_gap_count":sum(g<0 for g in gaps) if gaps else None}
+
 class SnapshotService:
     """One on-demand provider request per network per minute; no background collection."""
     def __init__(self, fetch=fetch_blocks, clock=time.monotonic):
@@ -82,14 +99,9 @@ class SnapshotService:
             observed=timestamp()
             try:
                 rows=parse_blocks(self.fetch(network))
-                continuity=all(a["height"]==b["height"]+1 and a["previousblockhash"]==b["id"]
-                               for a,b in zip(rows,rows[1:]))
                 snap={"schema_version":"1","network":network,"source":ENDPOINTS[network],
                       "observed_at":observed,"provider_status":"available",
-                      "sample_count":len(rows),"tip_height":rows[0]["height"],
-                      "header_links_consistent":continuity,
-                      "sample_total_transactions":sum(r["tx_count"] for r in rows),
-                      "mean_block_size_bytes":sum(r["size"] for r in rows)//len(rows),
+                      "tip_height":rows[0]["height"],**aggregate_metrics(rows),
                       "blocks":rows,"qualification":"Provider snapshot only; no consensus, finality or network-wide availability proof."}
             except (NetworkError,OSError,TimeoutError):
                 snap={"schema_version":"1","network":network,"source":ENDPOINTS[network],

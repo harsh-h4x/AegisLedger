@@ -1,6 +1,6 @@
 # AegisLedger
 
-A blockchain network-metadata and ledger-review workspace with two backend paths: an authenticated FastAPI/PostgreSQL adapter for tenant-scoped cases and reviewers, and a loopback SQLite service for local development. It can retrieve a bounded recent-block sample for Bitcoin or Testnet4, then store explicitly redacted owned-testnet or fictional aggregate observations, review decisions and exports. No wallet or transaction lookups, identity tracing, balances or automated compliance decisions.
+A blockchain network-metadata and ledger-review workspace with two backend paths: an authenticated FastAPI/PostgreSQL adapter for tenant-scoped cases and reviewers, and a loopback SQLite service for local development. It can retrieve a bounded recent-block sample for Bitcoin or Testnet4, then store explicitly redacted owned-testnet or fictional aggregate observations, review decisions and exports. The protected adapter also retains bounded public network sample history and reports per-sample transaction, byte and header timing aggregates. No wallet or transaction lookups, identity tracing, balances or automated compliance decisions.
 
 [Protected service setup](docs/HOSTED.md) · [Local API contract](docs/API.md) · [Fictional static browser demo](https://harsh-h4x.github.io/demos/aegis/)
 
@@ -10,7 +10,7 @@ No public authenticated backend has been deployed. The network metadata adapter 
 
 ## Protected hosted adapter (optional)
 
-The FastAPI/PostgreSQL adapter adds individual random credentials, reader and reviewer roles, tenant-scoped case records, row-level security and revocation. Browser reload requires signing in again; cases persist in the database. The public demo exposes no case data. See [hosted setup and security boundaries](docs/HOSTED.md). No hosted backend has been deployed.
+The FastAPI/PostgreSQL adapter adds individual random credentials, reader and reviewer roles, tenant-scoped case records, row-level security and revocation. Browser reload requires signing in again; cases and public provider sample history persist in PostgreSQL. A shared 60-second cooldown and 96-attempt per-network retention limit cover hosted instances; history retrieval does not contact providers. The public demo exposes no case data. See [hosted setup, public aggregate history API and security boundaries](docs/HOSTED.md). No hosted backend has been deployed.
 
 ### Earlier local-backend browser captures
 

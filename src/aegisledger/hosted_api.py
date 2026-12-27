@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse, HTMLResponse
 from .core import LedgerError
 from .hosted_store import AuthError, HostedStore, ensure_review_authority
 from .network import SnapshotService, ENDPOINTS
+from .hosted_network import get_snapshot, get_history
 
 MAX_BODY=32768
 
@@ -62,8 +63,13 @@ def create_app(store=None, snapshots=None):
     def network(network:str,request:Request):
         principal(request)
         if network not in ENDPOINTS:raise HTTPException(404,"unknown network")
-        result=snapshot.get(network)
+        result=invoke(lambda:get_snapshot(db(),snapshot,network))
         return JSONResponse(result,status_code=200 if result["provider_status"]=="available" else 503)
+    @api.get("/api/v1/network/{network}/history")
+    def history(network:str,request:Request):
+        principal(request)
+        if network not in ENDPOINTS:raise HTTPException(404,"unknown network")
+        return invoke(lambda:get_history(db(),network))
     @api.get("/api/v1/cases")
     def list_cases(request:Request):
         p=principal(request);return {"cases":invoke(lambda:db().list(p))}

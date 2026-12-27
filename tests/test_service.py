@@ -7,7 +7,7 @@ from urllib.request import Request,urlopen
 from urllib.error import HTTPError
 from aegisledger.case_store import CaseStore, observation
 from aegisledger.core import LedgerError
-from aegisledger.network import SnapshotService, NetworkError, parse_blocks
+from aegisledger.network import SnapshotService, NetworkError, parse_blocks, aggregate_metrics
 from aegisledger.server import make_server
 
 def sample():
@@ -44,6 +44,19 @@ class NetworkTests(unittest.TestCase):
     def test_header_discontinuity(self):
         rows=sample();rows[0]["previousblockhash"]="d"*64
         self.assertFalse(SnapshotService(lambda n:rows).get("bitcoin")["header_links_consistent"])
+    def test_explainable_aggregates(self):
+        x=aggregate_metrics(sample())
+        self.assertEqual(x["sample_total_bytes"],1600)
+        self.assertEqual(x["sample_total_transactions"],17)
+        self.assertEqual(x["median_header_gap_seconds"],1000)
+        self.assertEqual(x["adjacent_gap_count"],1)
+        negative=sample();negative[0]["timestamp"]=1699998999
+        self.assertEqual(aggregate_metrics(negative)["negative_header_gap_count"],1)
+        single=aggregate_metrics(sample()[:1])
+        self.assertIsNone(single["median_header_gap_seconds"])
+        disconnected=sample();disconnected[0]["previousblockhash"]="d"*64
+        self.assertIsNone(aggregate_metrics(disconnected)["median_header_gap_seconds"])
+        self.assertFalse(aggregate_metrics(disconnected)["header_links_consistent"])
     def test_filter_fields(self):
         rows=sample();rows[0]["irrelevant_field"]="dropped"
         self.assertNotIn("irrelevant_field",parse_blocks(rows)[0])
