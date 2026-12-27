@@ -4,6 +4,8 @@ A blockchain network-metadata and ledger-review workspace with two backend paths
 
 [Protected service setup](docs/HOSTED.md) · [Local API contract](docs/API.md) · [Fictional static browser demo](https://harsh-h4x.github.io/demos/aegis/)
 
+[Architecture diagram](docs/ARCHITECTURE.md) · [Local benchmark and reproducibility](docs/BENCHMARK.md)
+
 No public authenticated backend has been deployed. The network metadata adapter was checked against Bitcoin (10 recent blocks with consistent reported links); Testnet4 was unavailable during that check. This is a provider snapshot, not independent consensus or whole-network verification.
 
 ## Protected hosted adapter (optional)
