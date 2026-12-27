@@ -1,8 +1,8 @@
 # AegisLedger
 
-Local-only fictional ledger review and compliance education lab. Designed to
-demonstrate data validation, analyst disposition, reproducible evidence records,
-and audit integrity checks rather than live transaction monitoring.
+A training workspace for reviewing fictional ledger transactions, recording analyst decisions and checking the consistency of exported evidence with SHA-256 links. Includes a Python CLI and browser interface. Not a live blockchain monitor.
+
+[Open the browser workspace](https://harsh-h4x.github.io/demos/aegis/)
 
 ## Local CLI demonstration
 
