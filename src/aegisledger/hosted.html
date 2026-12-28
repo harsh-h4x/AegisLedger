@@ -22,11 +22,16 @@ async function api(path,data){const headers={"Authorization":"Bearer "+token};if
 function add(row,v){let c=row.insertCell();c.textContent=v;return c;}
 function show(id,value){$(id).textContent=value;}
 function shown(v){return v===null||v===undefined?"—":String(v);}
+function historyCounts(history){
+ if(!Array.isArray(history)||!history.length)return "No recorded attempts.";
+ const available=history.filter(h=>h.provider_status==="available").length;
+ return available+"/"+history.length+" saved attempts available; "+(history.length-available)+" not available. This is a bounded attempt sample, not network uptime.";
+}
 async function loadHistory(){const id=++historyRequest,network=$("network").value;
 try{const x=await api("network/"+network+"/history");if(id!==historyRequest||network!==$("network").value)return;
 $("history").replaceChildren();for(const h of x.history.slice(0,12)){const r=$("history").insertRow();
 for(const v of [h.observed_at,h.provider_status,h.tip_height,h.sample_count,h.sample_total_transactions,h.sample_total_bytes,h.median_header_gap_seconds])add(r,shown(v));}
-show("historyStatus",x.history.length+" saved attempts | "+x.retention_limit+" maximum | "+x.qualification);}
+show("historyStatus",x.history.length+" saved attempts | "+x.retention_limit+" maximum | "+historyCounts(x.history)+" "+x.qualification);}
 catch(e){if(id!==historyRequest)return;$("history").replaceChildren();show("historyStatus",e.message);}}
 $("network").onchange=()=>{show("netStatus","Select Fetch snapshot to request a new sample.");show("netResult","");$("blocks").replaceChildren();$("history").replaceChildren();loadHistory();};
 $("fetch").onclick=async()=>{const selected=$("network").value;show("netStatus","Fetching provider snapshot...");$("fetch").disabled=true;try{const x=await api("network/"+selected);if(selected!==$("network").value)return;
