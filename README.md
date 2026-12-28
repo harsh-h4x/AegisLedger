@@ -8,6 +8,14 @@ A blockchain network-metadata and ledger-review workspace with two backend paths
 
 No public authenticated backend has been deployed. The network metadata adapter was checked against Bitcoin (10 recent blocks with consistent reported links); Testnet4 was unavailable during that check. This is a provider snapshot, not independent consensus or whole-network verification.
 
+## Release verification and deployment acceptance
+
+**Verified source baseline (27 December 2026):** [f7973fb0](https://github.com/harsh-h4x/AegisLedger/commit/f7973fb07e223ad40f9c9db5c56044514bb3fc3e) · [CI run 52124365684](https://github.com/harsh-h4x/AegisLedger/actions/runs/52124365684). 6/6 jobs passed: four Python OS/version jobs, browser and protected-hosted PostgreSQL integration.
+
+**Hosted acceptance gate:** Select an owner-authorized host with the PostgreSQL migrations and scoped runtime role/grants described in [the protected-service guide](docs/HOSTED.md). Verify HTTPS, synthetic case creation, reader/reviewer separation, persistence after re-authentication and bounded aggregate history. Testnet4 provider availability remains separately unverified; do not count an unavailable sample as successful network coverage.
+
+Source verification, static demonstration and a deployed authenticated backend are different milestones. The successful CI used ephemeral test infrastructure, not a production tenant.
+
 ## Protected hosted adapter (optional)
 
 The FastAPI/PostgreSQL adapter adds individual random credentials, reader and reviewer roles, tenant-scoped case records, row-level security and revocation. Browser reload requires signing in again; cases and public provider sample history persist in PostgreSQL. A shared 60-second cooldown and 96-attempt per-network retention limit cover hosted instances; history retrieval does not contact providers. The public demo exposes no case data. See [hosted setup, public aggregate history API and security boundaries](docs/HOSTED.md). No hosted backend has been deployed.
