@@ -144,6 +144,8 @@ try:
         expect(page.locator("#blocks")).to_contain_text("102")
         page.select_option("#network","testnet4")
         expect(page.locator("#history")).to_contain_text("unavailable")
+        expect(page.locator("#historyStatus")).to_contain_text("0/1 saved attempts available")
+        expect(page.locator("#historyStatus")).to_contain_text("not network uptime")
         page.select_option("#network","bitcoin")
         expect(page.locator("#historyStatus")).to_contain_text("96 saved attempts")
         page.locator("#intake button").click()
